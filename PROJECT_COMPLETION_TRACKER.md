@@ -120,7 +120,7 @@ The Vercel function has not been deployed or exercised through Vercel routing. C
 
 - Public positioning now includes the supplied full-stack MERN, English-French, and digital/cyber details.
 - Added the supplied Nairobi postal location, availability note, education, training, language placement, and approximately four years of cyber café/digital support experience.
-- Added the supplied technology and productivity skills and all twelve requested project names, with real-project status pending confirmation and concepts clearly tagged.
+- Added the supplied technology and productivity skills, all ten dashboard-listed deployments with repository links, and retained the existing Soko Mkononi/Portfolio Backend projects and six concepts. ERP includes both supplied deployments.
 - Updated the public mailto address to the owner-supplied Gmail address. Confirm the deployment `CONTACT_TO_EMAIL` matches it or intentionally routes to a monitored alternate inbox; `.env` was not changed.
 - Generic social URLs and the sample WhatsApp number remain hidden. No testimonials, client metrics, or unverified links were added.
 - The placeholder CV remains in `public/` but has no rendered link; the Resume section and navigation item are hidden until an approved PDF is supplied.

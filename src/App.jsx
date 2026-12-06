@@ -206,9 +206,10 @@ function App() {
                     <h3>{project.title}</h3>
                     {project.description && <p className="muted-text">{project.description}</p>}
                     {project.technologies?.length > 0 && <div className="tech-list">{project.technologies.map((technology) => <span key={technology}>{technology}</span>)}</div>}
-                    {(project.liveUrl || project.repositoryUrl) && <div className="project-actions">
+                    {(project.liveUrl || project.alternateLiveUrl || project.repoUrl || project.repositoryUrl) && <div className="project-actions">
                       {project.liveUrl && <a className="text-link" href={project.liveUrl} target="_blank" rel="noreferrer">Live project <ExternalLink size={15} /></a>}
-                      {project.repositoryUrl && <a className="text-link" href={project.repositoryUrl} target="_blank" rel="noreferrer"><Code2 size={15} /> Repository</a>}
+                      {project.alternateLiveUrl && <a className="text-link" href={project.alternateLiveUrl} target="_blank" rel="noreferrer">Alternate deployment <ExternalLink size={15} /></a>}
+                      {(project.repoUrl || project.repositoryUrl) && <a className="text-link" href={project.repoUrl || project.repositoryUrl} target="_blank" rel="noreferrer"><Code2 size={15} /> Repository</a>}
                     </div>}
                   </div>
                 </article>
