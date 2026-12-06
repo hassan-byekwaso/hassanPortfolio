@@ -3,7 +3,7 @@ import {
   ArrowRight, Download, ExternalLink, Mail,
   Menu, Moon, Sun, X, MapPin, Code2, Palette, Languages,
   MonitorSmartphone, Send, MessageCircle, ArrowUp,
-  BriefcaseBusiness, CheckCircle2, Wrench,
+  BriefcaseBusiness, CheckCircle2, Wrench, GraduationCap,
 } from 'lucide-react'
 import SectionHeading from './components/SectionHeading'
 import { siteConfig } from './data/siteConfig'
@@ -71,10 +71,10 @@ function App() {
     }
   }
 
-  const filters = ['All', ...new Set(projects.map((project) => project.category))]
+  const filters = ['All', 'Projects', 'Concepts']
   const visibleProjects = projectFilter === 'All'
     ? projects
-    : projects.filter((project) => project.category === projectFilter)
+    : projects.filter((project) => project.kind === (projectFilter === 'Projects' ? 'project' : 'concept'))
 
   if (typeof window !== 'undefined' && window.location.pathname !== '/' && window.location.pathname !== '/index.html') {
     return (
@@ -116,9 +116,10 @@ function App() {
         <section id="home" className="hero-section section-pad">
           <div className="container hero-grid">
             <div className="hero-copy reveal">
+              <p className="availability"><span /> {siteConfig.availability}</p>
               <p className="hero-kicker">{siteConfig.brand}</p>
               <h1>{siteConfig.name}</h1>
-              <p className="hero-description">I’m a qualified web designer and developer focused on websites and online applications. I also offer French-English translation and interpretation, graphic design, digital marketing, and ICT support.</p>
+              <p className="hero-description">I’m a full-stack web developer working with MongoDB, Express.js, React, and Node.js, with Vite and Tailwind CSS for frontend development. I’m also an English–French language professional and digital/cyber solutions specialist.</p>
               <div className="hero-actions">
                 <button className="button primary" onClick={() => navigateTo('projects')}>View Selected Work <ArrowRight size={17} /></button>
                 <button className="button secondary" onClick={() => navigateTo('contact')}>Discuss a Project</button>
@@ -146,15 +147,24 @@ function App() {
           <div className="container about-grid reveal">
             <div className="about-visual">
               <div className="about-monogram">HB</div>
-              {siteConfig.location && <div className="location-chip"><MapPin size={16} /> {siteConfig.location}</div>}
+              {siteConfig.location && <div className="location-chip"><MapPin size={16} /> {siteConfig.location} · {siteConfig.postalCode}</div>}
             </div>
             <div>
-              <SectionHeading eyebrow="About" title="Web design and development, with digital services to match" />
-              <p className="mt-6 muted-text leading-7">I am a qualified web designer and developer working across websites and online applications. My services also include French-English translation and interpretation, graphic design, digital marketing, and ICT support.</p>
-              <div className="timeline">
-                <div><span><MonitorSmartphone size={18} /></span><div><strong>Web</strong><p>Website design, development, and online applications</p></div></div>
-                <div><span><Languages size={18} /></span><div><strong>Language</strong><p>French-English translation and interpretation</p></div></div>
-                <div><span><Palette size={18} /></span><div><strong>Digital services</strong><p>Graphic design, digital marketing, and ICT support</p></div></div>
+              <SectionHeading eyebrow="About" title="Full-stack development and digital language services" />
+              <p className="mt-6 muted-text leading-7">I build web applications with the MERN stack and related frontend tools, and work across English–French translation and interpretation, graphic design, digital marketing, and ICT support.</p>
+              <div className="timeline-group">
+                <h3 className="timeline-heading">Education & Training</h3>
+                <div className="timeline">
+                  <div><span><GraduationCap size={18} /></span><div><strong>B.A. in French with Information Technology</strong><p>Maseno University · 2020–2024</p></div></div>
+                  <div><span><MonitorSmartphone size={18} /></span><div><strong>Web Design & Development Training</strong><p>Finn Church Aid (FCA) · 2025</p></div></div>
+                </div>
+              </div>
+              <div className="timeline-group">
+                <h3 className="timeline-heading">Experience</h3>
+                <div className="timeline">
+                  <div><span><Languages size={18} /></span><div><strong>French–English Translation & Language Placement</strong><p>Language Connections Centre, Nairobi · 6 May–30 July 2024. Commercial, legal, and academic translation/interpretation using CAT tools including SDL Trados.</p></div></div>
+                  <div><span><BriefcaseBusiness size={18} /></span><div><strong>Cyber Café & Digital Services Assistant</strong><p>Approximately four years supporting clients with document formatting, digital forms, and general ICT operations.</p></div></div>
+                </div>
               </div>
               <button className="button secondary mt-6" onClick={() => navigateTo('contact')}>Discuss a Project <ArrowRight size={17} /></button>
             </div>
@@ -179,7 +189,7 @@ function App() {
         <section id="projects" className="section-pad">
           <div className="container">
             <div className="section-toolbar reveal">
-              <SectionHeading eyebrow="Project Concepts" title="Ideas across digital domains" description="These concepts describe project scope only. No client results, live links, or repository links are claimed." />
+              <SectionHeading eyebrow="Projects" title="Selected work and application concepts" description="Project scopes are shown without unverified outcomes or live links. Completion and deployment status is identified or left for confirmation." />
               <div className="filters" aria-label="Filter projects">
                 {filters.map((filter) => <button className={projectFilter === filter ? 'active' : ''} key={filter} onClick={() => setProjectFilter(filter)}>{filter}</button>)}
               </div>
@@ -189,12 +199,13 @@ function App() {
                 <article className="project-card" key={project.title}>
                   <div className={`project-preview accent-${project.accent}`}>
                     <span className="project-preview-title">{project.title}</span>
-                    <span className="status-label">Concept</span>
+                    <span className="status-label">{project.status}</span>
                   </div>
                   <div className="project-body">
                     <p className="project-category">{project.category}</p>
                     <h3>{project.title}</h3>
-                    <p className="muted-text">{project.description}</p>
+                    {project.description && <p className="muted-text">{project.description}</p>}
+                    {project.technologies?.length > 0 && <div className="tech-list">{project.technologies.map((technology) => <span key={technology}>{technology}</span>)}</div>}
                     {(project.liveUrl || project.repositoryUrl) && <div className="project-actions">
                       {project.liveUrl && <a className="text-link" href={project.liveUrl} target="_blank" rel="noreferrer">Live project <ExternalLink size={15} /></a>}
                       {project.repositoryUrl && <a className="text-link" href={project.repositoryUrl} target="_blank" rel="noreferrer"><Code2 size={15} /> Repository</a>}
@@ -241,7 +252,7 @@ function App() {
       </main>
 
       <footer>
-        <div className="container footer-grid"><div><div className="brand footer-brand"><span className="brand-mark">HB</span><span>{siteConfig.name}</span></div><p>{siteConfig.brand} · Web design, development, and digital services.</p></div><div><strong>Navigation</strong>{navItems.slice(0, 4).map(([label, id]) => <button key={id} onClick={() => navigateTo(id)}>{label}</button>)}</div><div><strong>Services</strong>{services.map((service) => <button key={service.title} onClick={() => navigateTo('services')}>{service.title}</button>)}</div><div><strong>Connect</strong>{siteConfig.social.github && <a href={siteConfig.social.github} target="_blank" rel="noreferrer">GitHub</a>}{siteConfig.social.linkedin && <a href={siteConfig.social.linkedin} target="_blank" rel="noreferrer">LinkedIn</a>}{siteConfig.social.twitter && <a href={siteConfig.social.twitter} target="_blank" rel="noreferrer">X</a>}<a href={`mailto:${siteConfig.email}`}>Email</a></div></div>
+        <div className="container footer-grid"><div><div className="brand footer-brand"><span className="brand-mark">HB</span><span>{siteConfig.name}</span></div><p>{siteConfig.brand} · Full-stack development, translation, and digital solutions.</p><p>{siteConfig.location} · {siteConfig.postalCode}</p></div><div><strong>Navigation</strong>{navItems.slice(0, 4).map(([label, id]) => <button key={id} onClick={() => navigateTo(id)}>{label}</button>)}</div><div><strong>Services</strong>{services.map((service) => <button key={service.title} onClick={() => navigateTo('services')}>{service.title}</button>)}</div><div><strong>Connect</strong>{siteConfig.social.github && <a href={siteConfig.social.github} target="_blank" rel="noreferrer">GitHub</a>}{siteConfig.social.linkedin && <a href={siteConfig.social.linkedin} target="_blank" rel="noreferrer">LinkedIn</a>}{siteConfig.social.twitter && <a href={siteConfig.social.twitter} target="_blank" rel="noreferrer">X</a>}<a href={`mailto:${siteConfig.email}`}>Email</a></div></div>
         <div className="container footer-bottom"><p>© {new Date().getFullYear()} Hassan Byekwaso. All rights reserved.</p><button className="icon-button" onClick={() => navigateTo('home')} aria-label="Back to top"><ArrowUp size={18} /></button></div>
       </footer>
     </div>

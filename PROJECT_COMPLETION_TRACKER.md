@@ -118,14 +118,16 @@ The Vercel function has not been deployed or exercised through Vercel routing. C
 
 ## Public Content Finalization - 2026-12-06
 
-- Public positioning uses only the confirmed qualified web designer/developer fact and the supplied service list.
-- Removed unsupported availability, location, education/training, e-commerce, and tool-proficiency claims.
-- Generic social URLs and the sample WhatsApp number are no longer rendered. The existing email is consistent across rendered links but still requires owner confirmation.
-- The private notification recipient differs from the public mailto address; this may be intentional, but the owner must confirm the routing before publication. No environment value was displayed or changed.
+- Public positioning now includes the supplied full-stack MERN, English-French, and digital/cyber details.
+- Added the supplied Nairobi postal location, availability note, education, training, language placement, and approximately four years of cyber café/digital support experience.
+- Added the supplied technology and productivity skills and all twelve requested project names, with real-project status pending confirmation and concepts clearly tagged.
+- Updated the public mailto address to the owner-supplied Gmail address. Confirm the deployment `CONTACT_TO_EMAIL` matches it or intentionally routes to a monitored alternate inbox; `.env` was not changed.
+- Generic social URLs and the sample WhatsApp number remain hidden. No testimonials, client metrics, or unverified links were added.
 - The placeholder CV remains in `public/` but has no rendered link; the Resume section and navigation item are hidden until an approved PDF is supplied.
-- Project cards are explicitly labelled concepts. Disabled project links and unsupported technology/status claims were removed; links render only when verified values are supplied.
+- Project cards distinguish real project listings from application concepts. No completion/deployment claims or links were invented; links render only when verified values are supplied.
 - No testimonial section is rendered. The PixForge favicon remains; no social preview image is declared until an approved image and production domain are provided.
 - Removed `example.com` from production metadata files. `sitemap.xml` has no URL and `robots.txt` has no Sitemap directive until the production domain is known.
 - Added `PUBLICATION_CONTENT_INVENTORY.md` with owner-supplied replacements and publication impact.
-- Browser checks passed for all six navigation destinations, four project categories, six services, hidden placeholder links, and 390px mobile layout without horizontal overflow.
-- Public publication still requires email confirmation, replacing or removing the public placeholder CV asset, and the production domain. Social, WhatsApp, profile-photo, project-link, and social-preview details may remain omitted if the owner chooses.
+- Content-data assertions passed for all twelve projects, project status tags, requested skills, contact email, and location.
+- Final lint and production build passed for the profile update. Fresh browser automation timed out; existing responsive breakpoints were retained, but a new visual/mobile pass was unavailable.
+- Public publication still requires confirming backend recipient routing, replacing or removing the public placeholder CV asset, and the production domain. Social, WhatsApp, profile-photo, project-link, and social-preview details may remain omitted if the owner chooses.
