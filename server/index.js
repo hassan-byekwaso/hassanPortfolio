@@ -1,4 +1,6 @@
-import 'dotenv/config'
+import dotenv from 'dotenv'
+import { dirname, resolve } from 'node:path'
+import { fileURLToPath } from 'node:url'
 import express from 'express'
 import cors from 'cors'
 import mongoose from 'mongoose'
@@ -7,6 +9,8 @@ import ContactMessage from './models/ContactMessage.js'
 import ContactRateLimit from './models/ContactRateLimit.js'
 import contactRouter from './routes/contact.js'
 import { getSmtpDiagnosticCode, verifySmtpConnection } from './services/emailService.js'
+
+dotenv.config({ path: resolve(dirname(fileURLToPath(import.meta.url)), '../.env') })
 
 const app = express()
 const port = process.env.PORT || 5000
