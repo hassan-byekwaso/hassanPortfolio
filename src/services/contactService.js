@@ -1,6 +1,6 @@
 export async function submitContactMessage(payload, idempotencyKey) {
-  const baseUrl = import.meta.env.VITE_API_URL?.replace(/\/$/, '') || ''
-  const response = await fetch(`${baseUrl}/api/contact`, {
+  const configuredBaseUrl = import.meta.env.VITE_API_URL?.trim().replace(/\/+$/, '')
+  const response = await fetch(`${configuredBaseUrl || ''}/api/contact`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', 'Idempotency-Key': idempotencyKey },
     body: JSON.stringify(payload),

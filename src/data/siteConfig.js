@@ -6,12 +6,13 @@ export const siteConfig = {
   brand: 'PixForge Technologies',
   email: 'hassan00byekwaso@gmail.com',
   availability: 'Available for web development, translation/interpretation, and digital projects',
+  profileImage: '/hassan-portrait.png',
+  heroGraphic: '/hero-tech.png',
   whatsapp: '',
   social: {
     github: '',
     linkedin: '',
     twitter: '',
   },
-  profileImage: '',
   cvUrl: '',
 }

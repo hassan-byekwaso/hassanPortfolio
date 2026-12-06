@@ -47,13 +47,15 @@ Copy `.env.example` to `.env` and configure:
 - `PORT`
 - `SITE_URL`: exact frontend origin for Express CORS, including scheme (for example `https://portfolio.example`)
 - `TRUST_PROXY`: set to `1` only when Express is reachable exclusively through exactly one trusted reverse proxy; leave `0` for direct access. Otherwise clients may spoof the forwarded address.
-- `VITE_API_URL`: leave empty when the frontend and API share an origin; for a separately hosted Express API, set its public origin at build time and set `SITE_URL` to the frontend origin (never put credentials here)
+- `VITE_API_URL`: for a Render-hosted Express API, set this to the Render service origin only (for example `https://your-service.onrender.com`, without `/api`); leave it empty when frontend and API share an origin. This is a public URL, not a credential. Set the Render `SITE_URL` to the exact frontend origin so CORS allows the contact request.
 - `CONTACT_FROM_EMAIL`: verified sender address in Brevo
 - `CONTACT_TO_EMAIL`: notification recipient
 - `SMTP_USER`: Brevo SMTP login
 - `SMTP_PASS`: Brevo SMTP key
 
 The server connects to `smtp-relay.brevo.com` on port `587` with STARTTLS. At startup it verifies SMTP connectivity and logs only a secret-free status/code. If SMTP is unavailable, the contact remains saved and the API reports that notification acceptance could not be confirmed. The frontend reuses an idempotency key for retries of the same form values. Retries reuse the saved contact; notification retries occur only for failures known to precede SMTP acceptance.
+
+When using Render for the API with Vite locally, set `VITE_API_URL` in the frontend `.env` to the Render origin and restart the Vite server. Without it, the browser requests `/api/contact` from port 5173 and the development proxy targets `localhost:5000`.
 
 Both Express and the Vercel function use a shared MongoDB-backed limit of five contact requests per client IP per 15-minute window. The limiter hashes client addresses and fails closed if MongoDB is unavailable. Vercel requests use its provider-supplied `x-vercel-forwarded-for` header, not the general `x-forwarded-for` header. MongoDB must allow the app to create the contact idempotency and limiter indexes; the limiter collection uses a TTL index for expiry. For Atlas, configure network access for the deployed runtime using an appropriate static egress/private-network setup rather than opening access broadly.
 

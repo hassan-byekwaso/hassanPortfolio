@@ -83,8 +83,9 @@ h1, h2, h3 { color: var(--heading); }
 .section-eyebrow { color: var(--blue); text-transform: uppercase; font-size: 12px; letter-spacing: .12em; font-weight: 900; }
 .about-grid { display: grid; grid-template-columns: .75fr 1.25fr; gap: 70px; align-items: center; }
 .about-visual { min-height: 390px; position: relative; display: grid; place-items: center; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); }
+.about-visual-image { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 8px; object-fit: cover; }
 .about-monogram { width: 210px; height: 210px; display: grid; place-items: center; border-radius: 50%; background: var(--navy); color: white; font-size: 64px; font-weight: 900; box-shadow: 0 20px 50px rgba(11,23,57,.18); }
-.location-chip { position: absolute; left: 24px; bottom: 24px; display: flex; gap: 8px; align-items: center; padding: 9px 11px; border-radius: 7px; background: var(--card); border: 1px solid var(--border); font-size: 13px; font-weight: 700; }
+.location-chip { position: absolute; z-index: 1; left: 24px; bottom: 24px; display: flex; gap: 8px; align-items: center; padding: 9px 11px; border-radius: 7px; background: var(--card); border: 1px solid var(--border); font-size: 13px; font-weight: 700; }
 .timeline { display: grid; gap: 16px; margin-top: 24px; }
 .timeline > div { display: flex; gap: 12px; align-items: flex-start; }.timeline > div > span { width: 38px; height: 38px; flex: 0 0 38px; display: grid; place-items: center; border-radius: 8px; background: rgba(57,120,246,.10); color: var(--blue); }.timeline strong { color: var(--heading); }.timeline p { margin-top: 3px; font-size: 14px; }
 .timeline-group { margin-top: 22px; }.timeline-heading { color: var(--heading); font-size: 15px; font-weight: 800; }.timeline-group .timeline { margin-top: 12px; }

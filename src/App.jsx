@@ -146,7 +146,7 @@ function App() {
         <section id="about" className="section-pad">
           <div className="container about-grid reveal">
             <div className="about-visual">
-              <div className="about-monogram">HB</div>
+              <img className="about-visual-image" src={siteConfig.heroGraphic} alt="PixForge Technologies digital services" />
               {siteConfig.location && <div className="location-chip"><MapPin size={16} /> {siteConfig.location} · {siteConfig.postalCode}</div>}
             </div>
             <div>
