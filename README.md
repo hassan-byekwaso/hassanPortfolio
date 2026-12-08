@@ -1,6 +1,6 @@
-# Hassan Byekwaso Portfolio
+# PixForge Technologies Website
 
-A personal portfolio for Hassan Byekwaso, qualified Web Designer & Developer. The project uses React, Vite, JavaScript, Tailwind CSS, and Lucide React.
+Official agency website for PixForge Technologies: `Design. Develop. Deliver.` The project uses React, Vite, JavaScript, and Lucide React, with a shared Express/MongoDB contact backend.
 
 ## Local development
 
@@ -21,17 +21,17 @@ npm run preview
 
 ## Configuration
 
-Personal details and external URLs are centralized in `src/data/siteConfig.js`. Project and service content are in `src/data/portfolioData.js`.
+Agency contact details and external URLs are centralized in `src/config/siteConfig.js`. The confirmed values are `businessEmail: 'hassan00byekwaso@gmail.com'`, display `whatsappNumber: '0794290546'`, WhatsApp international number `254794290546`, and `phoneNumber: '0794290546'`. Update `socialLinks` and unconfirmed `projects` entries only when they have been verified. Live project URLs must only be added after they are verified. Project and service content are in `src/data/portfolioData.js`. Social links remain hidden while their values are empty.
 
-Before publishing, review [PUBLICATION_CONTENT_INVENTORY.md](PUBLICATION_CONTENT_INVENTORY.md) and supply or confirm:
+Before publishing, supply or confirm:
 
-- The monitored professional email address.
+- The official monitored business email address.
 - The production domain, then configure canonical/share URLs, sitemap, and robots.
-- An approved CV/PDF to replace the public placeholder asset.
-- Verified project status, descriptions, technologies, and optional live/repository URLs.
-- Optional social profiles, WhatsApp number, profile photograph, and social-sharing image.
+- The official WhatsApp and phone numbers.
+- Approved live project and repository URLs.
+- Optional verified social profiles and social-sharing image.
 
-Generic social and WhatsApp links, unconfirmed location/availability claims, tool-stack claims, and placeholder CV links are not rendered. Project cards are labelled as concepts until verified project information and links are supplied.
+Email, WhatsApp, phone, and social links remain hidden until configured. Project cards do not represent independent R&D builds as commercial client deployments.
 
 ## Contact backend and email notifications
 
@@ -52,6 +52,8 @@ Copy `.env.example` to `.env` and configure:
 - `CONTACT_TO_EMAIL`: notification recipient
 - `SMTP_USER`: Brevo SMTP login
 - `SMTP_PASS`: Brevo SMTP key
+
+Set `VITE_CONTACT_ENDPOINT` to a Web3Forms, Formspree, or custom form endpoint when not using the existing `/api/contact` backend. Project enquiries include the active `lang` value (`en` or `fr`).
 
 The server connects to `smtp-relay.brevo.com` on port `587` with STARTTLS. At startup it verifies SMTP connectivity and logs only a secret-free status/code. If SMTP is unavailable, the contact remains saved and the API reports that notification acceptance could not be confirmed. The frontend reuses an idempotency key for retries of the same form values. Retries reuse the saved contact; notification retries occur only for failures known to precede SMTP acceptance.
 

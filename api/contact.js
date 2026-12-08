@@ -46,13 +46,21 @@ export default async function handler(request, response) {
   const email = cleanText(body.email).toLowerCase()
   const subject = cleanText(body.subject)
   const service = cleanText(body.service)
+  const organization = cleanText(body.organization)
+  const phone = cleanText(body.phone)
+  const budget = cleanText(body.budget)
+  const contactMethod = cleanText(body.contactMethod)
+  const lang = body.lang === 'fr' ? 'fr' : 'en'
   const message = cleanText(body.message)
   const emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)
 
-  if (!name || !emailValid || !subject || !message) {
-    return response.status(400).json({ message: 'Name, a valid email, subject, and message are required.' })
+  if (!name || !emailValid || !phone || !subject || !message) {
+    return response.status(400).json({ message: 'Name, a valid email, phone or WhatsApp number, subject, and message are required.' })
   }
-  if (name.length > 100 || email.length > 254 || subject.length > 150 || service.length > 100 || message.length > 5000) {
+  if (contactMethod && !['email', 'whatsapp', 'phone'].includes(contactMethod)) {
+    return response.status(400).json({ message: 'Invalid preferred contact method.' })
+  }
+  if (name.length > 100 || email.length > 254 || subject.length > 150 || service.length > 100 || organization.length > 150 || phone.length > 50 || budget.length > 100 || message.length > 5000) {
     return response.status(400).json({ message: 'One or more fields exceed the allowed length.' })
   }
 
@@ -62,7 +70,7 @@ export default async function handler(request, response) {
   }
 
   try {
-    const result = await saveAndNotifyContact({ name, email, subject, service, message }, idempotencyKey)
+    const result = await saveAndNotifyContact({ name, email, subject, service, organization, phone, budget, contactMethod, lang, message }, idempotencyKey)
     return response.status(result.status).json(result.body)
   } catch {
     return response.status(503).json({ message: 'The contact service is temporarily unavailable.' })

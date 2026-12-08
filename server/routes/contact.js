@@ -30,13 +30,21 @@ router.post('/', contactLimiter, async (request, response) => {
   const email = cleanText(request.body.email).toLowerCase()
   const subject = cleanText(request.body.subject)
   const service = cleanText(request.body.service)
+  const organization = cleanText(request.body.organization)
+  const phone = cleanText(request.body.phone)
+  const budget = cleanText(request.body.budget)
+  const contactMethod = cleanText(request.body.contactMethod)
+  const lang = request.body.lang === 'fr' ? 'fr' : 'en'
   const message = cleanText(request.body.message)
   const emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)
 
-  if (!name || !emailValid || !subject || !message) {
-    return response.status(400).json({ message: 'Name, a valid email, subject, and message are required.' })
+  if (!name || !emailValid || !phone || !subject || !message) {
+    return response.status(400).json({ message: 'Name, a valid email, phone or WhatsApp number, subject, and message are required.' })
   }
-  if (name.length > 100 || email.length > 254 || subject.length > 150 || service.length > 100 || message.length > 5000) {
+  if (contactMethod && !['email', 'whatsapp', 'phone'].includes(contactMethod)) {
+    return response.status(400).json({ message: 'Invalid preferred contact method.' })
+  }
+  if (name.length > 100 || email.length > 254 || subject.length > 150 || service.length > 100 || organization.length > 150 || phone.length > 50 || budget.length > 100 || message.length > 5000) {
     return response.status(400).json({ message: 'One or more fields exceed the allowed length.' })
   }
 
@@ -46,7 +54,7 @@ router.post('/', contactLimiter, async (request, response) => {
   }
 
   try {
-    const result = await saveAndNotifyContact({ name, email, subject, service, message }, idempotencyKey)
+    const result = await saveAndNotifyContact({ name, email, subject, service, organization, phone, budget, contactMethod, lang, message }, idempotencyKey)
     response.status(result.status).json(result.body)
   } catch {
     response.status(500).json({ message: 'Unable to save the message.' })

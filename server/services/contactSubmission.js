@@ -42,7 +42,7 @@ function existingResult(record) {
 }
 
 function matchesSubmission(record, fields) {
-  return ['name', 'email', 'subject', 'service', 'message']
+  return ['name', 'email', 'subject', 'service', 'organization', 'phone', 'budget', 'contactMethod', 'lang', 'message']
     .every((field) => record[field] === fields[field])
 }
 

@@ -97,6 +97,11 @@ export async function sendContactNotification(contact) {
     email: escapeHtml(contact.email),
     subject: escapeHtml(contact.subject),
     service: escapeHtml(contact.service || 'Not specified'),
+    organization: escapeHtml(contact.organization || 'Not specified'),
+    phone: escapeHtml(contact.phone || 'Not specified'),
+    budget: escapeHtml(contact.budget || 'Flexible / Need Guidance'),
+    contactMethod: escapeHtml(contact.contactMethod || 'Email'),
+    lang: escapeHtml(contact.lang || 'en'),
     message: escapeHtml(contact.message),
   }
   const info = await getTransport(config).sendMail({
@@ -108,11 +113,16 @@ export async function sendContactNotification(contact) {
       `Email: ${contact.email}`,
       `Subject: ${contact.subject}`,
       `Requested service: ${contact.service || 'Not specified'}`,
+      `Organization: ${contact.organization || 'Not specified'}`,
+      `Phone / WhatsApp: ${contact.phone || 'Not specified'}`,
+      `Budget: ${contact.budget || 'Flexible / Need Guidance'}`,
+      `Preferred contact: ${contact.contactMethod || 'Email'}`,
+      `Inquiry language: ${contact.lang || 'en'}`,
       '',
       'Message:',
       contact.message,
     ].join('\n'),
-    html: `<h2>New portfolio contact enquiry</h2><dl><dt>Name</dt><dd>${safeFields.name}</dd><dt>Email</dt><dd>${safeFields.email}</dd><dt>Subject</dt><dd>${safeFields.subject}</dd><dt>Requested service</dt><dd>${safeFields.service}</dd></dl><h3>Message</h3><pre style="white-space:pre-wrap;font:inherit">${safeFields.message}</pre>`,
+    html: `<h2>New PixForge project enquiry</h2><dl><dt>Name</dt><dd>${safeFields.name}</dd><dt>Email</dt><dd>${safeFields.email}</dd><dt>Organization</dt><dd>${safeFields.organization}</dd><dt>Phone / WhatsApp</dt><dd>${safeFields.phone}</dd><dt>Subject</dt><dd>${safeFields.subject}</dd><dt>Requested service</dt><dd>${safeFields.service}</dd><dt>Budget</dt><dd>${safeFields.budget}</dd><dt>Preferred contact</dt><dd>${safeFields.contactMethod}</dd><dt>Inquiry language</dt><dd>${safeFields.lang}</dd></dl><h3>Message</h3><pre style="white-space:pre-wrap;font:inherit">${safeFields.message}</pre>`,
   }).catch((error) => {
     const responseCode = Number(error?.responseCode)
     const recipientRejected = responseCode >= 400 && responseCode < 600
