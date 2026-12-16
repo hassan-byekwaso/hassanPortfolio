@@ -24,6 +24,31 @@ async function connectDatabase() {
 const cleanText = (value) => typeof value === 'string' ? value.replace(/[<>]/g, '').trim() : ''
 
 export default async function handler(request, response) {
+  const allowedOrigins = new Set([
+    'http://localhost:5173',
+    'https://hassan-portfolio-liart.vercel.app',
+    ...(process.env.SITE_URL ? process.env.SITE_URL.split(',').map((origin) => origin.trim()).filter(Boolean) : []),
+    ...(process.env.ALLOWED_ORIGINS ? process.env.ALLOWED_ORIGINS.split(',').map((origin) => origin.trim()).filter(Boolean) : []),
+  ])
+  const origin = request.headers?.origin
+
+  if (origin && allowedOrigins.has(origin)) {
+    response.setHeader('Access-Control-Allow-Origin', origin)
+    response.setHeader('Vary', 'Origin')
+  }
+  response.setHeader('Access-Control-Allow-Methods', 'POST, OPTIONS')
+  response.setHeader('Access-Control-Allow-Headers', 'Content-Type, Idempotency-Key')
+
+  if (request.method === 'OPTIONS') {
+    return origin && !allowedOrigins.has(origin)
+      ? response.status(403).json({ message: 'Origin not allowed by CORS.' })
+      : response.status(204).end()
+  }
+
+  if (origin && !allowedOrigins.has(origin)) {
+    return response.status(403).json({ message: 'Origin not allowed by CORS.' })
+  }
+
   if (request.method !== 'POST') {
     response.setHeader('Allow', 'POST')
     return response.status(405).json({ message: 'Method not allowed.' })

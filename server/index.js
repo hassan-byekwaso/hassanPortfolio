@@ -17,7 +17,26 @@ const port = process.env.PORT || 5000
 
 app.disable('x-powered-by')
 app.use(helmet())
-app.use(cors({ origin: process.env.SITE_URL || 'http://localhost:5173' }))
+
+const allowedOrigins = new Set([
+  'http://localhost:5173',
+  'https://hassan-portfolio-liart.vercel.app',
+  ...(process.env.SITE_URL ? process.env.SITE_URL.split(',').map((origin) => origin.trim()).filter(Boolean) : []),
+  ...(process.env.ALLOWED_ORIGINS ? process.env.ALLOWED_ORIGINS.split(',').map((origin) => origin.trim()).filter(Boolean) : []),
+])
+
+app.use(cors({
+  origin(origin, callback) {
+    if (!origin || allowedOrigins.has(origin)) {
+      callback(null, true)
+    } else {
+      callback(new Error('Origin not allowed by CORS'))
+    }
+  },
+  methods: ['POST', 'OPTIONS'],
+  allowedHeaders: ['Content-Type', 'Idempotency-Key'],
+  optionsSuccessStatus: 204,
+}))
 app.use(express.json({ limit: '20kb' }))
 app.use('/api/contact', contactRouter)
 

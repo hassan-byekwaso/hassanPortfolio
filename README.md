@@ -21,13 +21,13 @@ npm run preview
 
 ## Configuration
 
-Agency contact details and external URLs are centralized in `src/config/siteConfig.js`. The confirmed values are `businessEmail: 'hassan00byekwaso@gmail.com'`, display `whatsappNumber: '0794290546'`, WhatsApp international number `254794290546`, and `phoneNumber: '0794290546'`. Update `socialLinks` and unconfirmed `projects` entries only when they have been verified. Live project URLs must only be added after they are verified. Project and service content are in `src/data/portfolioData.js`. Social links remain hidden while their values are empty.
+Agency contact details and external URLs are centralized in `src/config/siteConfig.js`: `pixforgetechnologies@gmail.com`, display phone and WhatsApp `0773030799`, WhatsApp destination `254773030799`, and telephone destination `+254773030799`. The current production URL is `https://hassan-portfolio-liart.vercel.app/`; update canonical metadata and sitemap after assigning a new production domain. Update `socialLinks` and unconfirmed `projects` entries only when they have been verified. Live project URLs must only be added after they are verified. Project and service content are in `src/data/portfolioData.js`. Social links remain hidden while their values are empty.
 
 Before publishing, supply or confirm:
 
-- The official monitored business email address.
-- The production domain, then configure canonical/share URLs, sitemap, and robots.
-- The official WhatsApp and phone numbers.
+- Set the deployment's `CONTACT_TO_EMAIL` to `pixforgetechnologies@gmail.com` and confirm that address receives contact notifications. Keep `CONTACT_FROM_EMAIL` set to a sender verified by Brevo.
+- After selecting and assigning the new production domain, update the canonical/share URLs and the sitemap and robots URLs.
+- Add the new exact production origin to the deployment's `SITE_URL` value so the contact API CORS allowlist continues to accept submissions. The existing Vercel URL remains allowed during transition.
 - Approved live project and repository URLs.
 - Optional verified social profiles and social-sharing image.
 
@@ -45,7 +45,7 @@ Copy `.env.example` to `.env` and configure:
 
 - `MONGODB_URI`
 - `PORT`
-- `SITE_URL`: exact frontend origin for Express CORS, including scheme (for example `https://portfolio.example`)
+- `SITE_URL`: comma-separated exact frontend origins for Express CORS (for example `https://your-site.vercel.app,http://localhost:5173`). `ALLOWED_ORIGINS` may optionally add more origins.
 - `TRUST_PROXY`: set to `1` only when Express is reachable exclusively through exactly one trusted reverse proxy; leave `0` for direct access. Otherwise clients may spoof the forwarded address.
 - `VITE_API_URL`: for a Render-hosted Express API, set this to the Render service origin only (for example `https://your-service.onrender.com`, without `/api`); leave it empty when frontend and API share an origin. This is a public URL, not a credential. Set the Render `SITE_URL` to the exact frontend origin so CORS allows the contact request.
 - `CONTACT_FROM_EMAIL`: verified sender address in Brevo
@@ -83,7 +83,7 @@ Import the GitHub repository in Vercel, select the Vite framework preset, and us
 - Build command: `npm run build`
 - Output directory: `dist`
 
-Set the production domain in metadata, sitemap, and robots before deployment. Review `PUBLICATION_CONTENT_INVENTORY.md` for the remaining owner-supplied items.
+The current production URL is `https://hassan-portfolio-liart.vercel.app/`. Review `PUBLICATION_CONTENT_INVENTORY.md` for remaining owner-supplied items and update metadata, sitemap, robots, and the API's `SITE_URL` when the new production domain is selected.
 
 ## Architecture
 

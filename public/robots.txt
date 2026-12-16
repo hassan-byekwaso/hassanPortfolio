@@ -1,2 +1,3 @@
 User-agent: *
 Allow: /
+Sitemap: https://hassan-portfolio-liart.vercel.app/sitemap.xml

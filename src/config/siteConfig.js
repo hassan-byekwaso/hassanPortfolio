@@ -6,10 +6,11 @@ export const siteConfig = {
 
   // Fill these with verified agency details. Empty links are hidden or use safe UI fallbacks.
   location: 'Nairobi, Kenya',
-  businessEmail: 'hassan00byekwaso@gmail.com',
-  whatsappNumber: '0794290546',
-  whatsappInternationalNumber: '254794290546',
-  phoneNumber: '0794290546',
+  businessEmail: 'pixforgetechnologies@gmail.com',
+  whatsappNumber: '0773030799',
+  whatsappInternationalNumber: '254773030799',
+  phoneNumber: '0773030799',
+  phoneInternationalNumber: '+254773030799',
   businessHours: 'Monday - Friday, 8:00 AM - 6:00 PM EAT',
   socialLinks: {
     linkedin: '',
