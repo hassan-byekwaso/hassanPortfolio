@@ -94,7 +94,7 @@ export async function saveAndNotifyContact(fields, idempotencyKey, notifyContact
       { returnDocument: 'after' },
     )
   } catch {
-    console.error('[contact] Enquiry saved, but SMTP notification delivery could not be claimed.')
+    console.error('[contact] Enquiry saved, but email notification delivery could not be claimed.')
     return failedResult(record)
   }
 
@@ -106,7 +106,7 @@ export async function saveAndNotifyContact(fields, idempotencyKey, notifyContact
   try {
     await notifyContact(claimedRecord)
   } catch (error) {
-    console.error(`[contact] SMTP notification acceptance was not confirmed (${getSmtpDiagnosticCode(error)}).`)
+    console.error(`[contact] Email notification acceptance was not confirmed (${getSmtpDiagnosticCode(error)}).`)
     await ContactMessage.updateOne(
       { _id: record._id, emailNotificationStatus: 'sending' },
       { $set: { emailNotificationStatus: 'failed', emailNotificationRetryable: error?.safeToRetry === true } },
@@ -118,7 +118,7 @@ export async function saveAndNotifyContact(fields, idempotencyKey, notifyContact
     { _id: record._id, emailNotificationStatus: 'sending' },
     { $set: { emailNotificationStatus: 'accepted', emailNotificationAcceptedAt: new Date() } },
   ).catch(() => {
-    console.error('[contact] SMTP accepted the notification, but its status could not be recorded.')
+    console.error('[contact] Email notification was accepted, but its status could not be recorded.')
   })
 
   return acceptedResult(record, isRetry ? 200 : 201)

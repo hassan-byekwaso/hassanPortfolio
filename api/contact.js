@@ -27,6 +27,7 @@ export default async function handler(request, response) {
   const allowedOrigins = new Set([
     'http://localhost:5173',
     'https://hassan-portfolio-liart.vercel.app',
+    'https://pixforge-technologies.vercel.app',
     ...(process.env.SITE_URL ? process.env.SITE_URL.split(',').map((origin) => origin.trim()).filter(Boolean) : []),
     ...(process.env.ALLOWED_ORIGINS ? process.env.ALLOWED_ORIGINS.split(',').map((origin) => origin.trim()).filter(Boolean) : []),
   ])

@@ -21,6 +21,7 @@ app.use(helmet())
 const allowedOrigins = new Set([
   'http://localhost:5173',
   'https://hassan-portfolio-liart.vercel.app',
+  'https://pixforge-technologies.vercel.app',
   ...(process.env.SITE_URL ? process.env.SITE_URL.split(',').map((origin) => origin.trim()).filter(Boolean) : []),
   ...(process.env.ALLOWED_ORIGINS ? process.env.ALLOWED_ORIGINS.split(',').map((origin) => origin.trim()).filter(Boolean) : []),
 ])
@@ -54,15 +55,17 @@ async function start() {
 
   if (process.env.TRUST_PROXY === '1') app.set('trust proxy', 1)
 
-  try {
-    await verifySmtpConnection()
-    console.log('SMTP connection verified.')
-  } catch (error) {
-    const code = getSmtpDiagnosticCode(error)
-    if (code === 'SMTP_NOT_CONFIGURED' || code === 'SMTP_ADDRESS_INVALID') {
-      console.warn(`SMTP notifications unavailable (${code}).`)
-    } else {
-      console.warn(`SMTP connection verification failed (${code}).`)
+  if (!process.env.BREVO_API_KEY?.trim()) {
+    try {
+      await verifySmtpConnection()
+      console.log('SMTP connection verified.')
+    } catch (error) {
+      const code = getSmtpDiagnosticCode(error)
+      if (code === 'SMTP_NOT_CONFIGURED' || code === 'CONTACT_EMAIL_NOT_CONFIGURED' || code === 'SMTP_ADDRESS_INVALID') {
+        console.warn(`SMTP notifications unavailable (${code}).`)
+      } else {
+        console.warn(`SMTP connection verification failed (${code}).`)
+      }
     }
   }
 
