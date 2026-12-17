@@ -147,7 +147,10 @@ footer { padding: 52px 0 20px; background: #0b1429; color: #b8c4d8; }.footer-gri
 .pricing-cta h3 { margin-top: 7px; color: white; font-size: 25px; line-height: 1.25; }
 .pricing-cta > div:first-child > p:last-child { max-width: 600px; margin-top: 8px; color: #c3cee0; font-size: 14px; line-height: 1.6; }
 .pricing-cta-actions { display: flex; flex: 0 0 auto; flex-wrap: wrap; gap: 10px; }
-.pricing-whatsapp { border-color: rgba(255, 255, 255, .28); background: transparent; color: white; }
+.pricing-whatsapp { border-color: #25d366; background: #25d366; color: #0f1b33; transition: background-color .18s ease, border-color .18s ease, transform .18s ease; }
+.pricing-whatsapp:hover { border-color: #20bd5a; background: #20bd5a; color: #0f1b33; transform: translateY(-1px); }
+.pricing-whatsapp:active { border-color: #1da851; background: #1da851; transform: translateY(0); }
+.pricing-cta-actions .pricing-whatsapp:focus-visible { outline-color: #0f1b33; }
 .pricing-cta-actions a:focus-visible, .pricing-cta-actions button:focus-visible { outline: 3px solid #9dc5ff; outline-offset: 3px; }
 @media (max-width: 980px) { .packages-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }.package-card, .package-card:nth-child(4), .package-card:nth-child(5) { grid-column: span 1; }.pricing-details { gap: 24px; } }
 @media (max-width: 760px) { .packages-grid { grid-template-columns: 1fr; }.pricing-details { grid-template-columns: 1fr; gap: 28px; }.pricing-cta { align-items: flex-start; flex-direction: column; padding: 24px; }.pricing-cta-actions { width: 100%; }.pricing-cta-actions .button { flex: 1 1 200px; } }
