@@ -123,7 +123,7 @@ export default function AgencyApp() {
     }
   }
 
-  const visibleProjects = projectFilter === 'All' ? projects : projects.filter((project) => project.kind === projectFilter)
+  const visibleProjects = projectFilter === 'All' ? projects : projects.filter((project) => project.filterCategory === projectFilter)
   const socialEntries = Object.entries(siteConfig.socialLinks).filter(([, url]) => url)
   const whatsappUrl = siteConfig.whatsappInternationalNumber
     ? `https://wa.me/${siteConfig.whatsappInternationalNumber}`
@@ -132,19 +132,12 @@ export default function AgencyApp() {
       : ''
 
   const getProjectAction = (project) => {
-    const key = project.title.startsWith('Drip') ? 'dripTechSolutionsLtd'
-      : project.title.startsWith('LearnHub') ? 'learnHub'
-      : project.title.startsWith('FinSight') ? 'finSight'
-      : 'pixForgeAlgoTrade'
-    return siteConfig.projects[key] || { liveUrl: '', repoUrl: '' }
+    if (project.liveUrl) return { liveUrl: project.liveUrl, repoUrl: '' }
+    return siteConfig.projects[project.projectKey] || { liveUrl: '', repoUrl: '' }
   }
 
   const getProjectCopy = (project) => {
-    const key = project.title.startsWith('Drip') ? 'drip'
-      : project.title.startsWith('LearnHub') ? 'learn'
-      : project.title.startsWith('FinSight') ? 'fin'
-      : 'algo'
-    return t(`sections.project.${key}`)
+    return t(`sections.project.${project.copyKey}`)
   }
 
   return (
@@ -205,16 +198,15 @@ export default function AgencyApp() {
 
         <section id="projects" className="section-pad surface-section">
           <div className="container">
-            <div className="section-toolbar reveal"><SectionHeading eyebrow={t('sections.workEyebrow')} title={t('sections.workTitle')} description={t('sections.workDescription')} /><div className="filters" aria-label="Filter projects">{t('sections.filters').map((filter, index) => { const filterKey = ['All', 'Client Work', 'Full-Stack Apps', 'Product R&D'][index]; return <button className={projectFilter === filterKey ? 'active' : ''} key={filterKey} onClick={() => setProjectFilter(filterKey)}>{filter}</button> })}</div></div>
+            <div className="section-toolbar reveal"><SectionHeading eyebrow={t('sections.workEyebrow')} title={t('sections.workTitle')} description={t('sections.workDescription')} /><div className="filters" aria-label="Filter projects">{t('sections.filters').map(([filterKey, filter]) => <button className={projectFilter === filterKey ? 'active' : ''} key={filterKey} onClick={() => setProjectFilter(filterKey)} aria-pressed={projectFilter === filterKey}>{filter}</button>)}</div></div>
             <div className="projects-grid reveal">{visibleProjects.length ? visibleProjects.map((project) => {
               const links = getProjectAction(project)
               const copy = getProjectCopy(project)
-              const badgeKey = project.kind === 'Client Work' ? 'client'
-                : project.kind === 'Full-Stack Apps' ? 'fullStack'
-                : project.title === 'PixForge AlgoTrade' ? 'rAndD'
-                : 'independent'
-              const badge = t(`sections.badges.${badgeKey}`)
-              return <article className="project-card" key={project.title}><div className={`project-preview accent-${project.accent}`}><div className="project-preview-window"><div><span /><span /><span /></div><strong>{project.title}</strong></div><span className="project-badge">{badge}</span></div><div className="project-body"><p className="project-category">{copy.category}</p><h3>{project.title}</h3><p className="project-status">{t('sections.verifiedStatus')}: {copy.status}</p><div className="project-actions">{links.liveUrl ? <a className="text-link" href={links.liveUrl} target="_blank" rel="noreferrer">{t('sections.viewLive')} <ExternalLink size={15} /></a> : links.repoUrl ? <a className="text-link" href={links.repoUrl} target="_blank" rel="noreferrer">{t('sections.viewRepo')} <ExternalLink size={15} /></a> : <button className="text-link" onClick={() => setActiveProject(project)}>{t('sections.demo')} <ArrowRight size={15} /></button>}<button className="detail-link" onClick={() => setActiveProject(project)}>{t('sections.projectDetails')}</button></div></div></article>
+              const badge = project.badgeKey ? t(`sections.badges.${project.badgeKey}`) : ''
+              const category = copy.category || project.category
+              const description = copy.summary || copy.solution || project.solution
+              const hasDetails = Boolean(project.challenge && project.solution)
+              return <article className="project-card" key={project.title}><div className="project-preview">{project.image ? <img className="project-preview-image" src={project.image} alt={project.imageAlt} loading="lazy" decoding="async" /> : <div className={`project-preview-fallback accent-${project.accent}`}><span>{project.title}</span></div>}{badge && <span className="project-badge">{badge}</span>}</div><div className="project-body"><p className="project-category">{category}</p><h3>{project.title}</h3>{description && <p className="project-description">{description}</p>}<div className="project-actions">{links.liveUrl ? <a className="text-link" href={links.liveUrl} target="_blank" rel="noopener noreferrer">{t('sections.viewLive')} <ExternalLink size={15} /></a> : links.repoUrl ? <a className="text-link" href={links.repoUrl} target="_blank" rel="noopener noreferrer">{t('sections.viewRepo')} <ExternalLink size={15} /></a> : <button className="text-link" onClick={() => setActiveProject(project)}>{t('sections.demo')} <ArrowRight size={15} /></button>}{hasDetails && <button className="detail-link" onClick={() => setActiveProject(project)}>{t('sections.projectDetails')}</button>}</div></div></article>
             }) : <p className="empty-state">{t('sections.empty')}</p>}</div>
           </div>
         </section>
@@ -249,7 +241,7 @@ export default function AgencyApp() {
         </section>
       </main>
 
-      {activeProject && (() => { const copy = getProjectCopy(activeProject); const badgeKey = activeProject.kind === 'Client Work' ? 'client' : activeProject.kind === 'Full-Stack Apps' ? 'fullStack' : activeProject.title === 'PixForge AlgoTrade' ? 'rAndD' : 'independent'; return <div className="modal-backdrop" role="presentation" onMouseDown={(event) => event.target === event.currentTarget && setActiveProject(null)}><article className="project-modal" role="dialog" aria-modal="true" aria-labelledby="project-modal-title"><button className="modal-close" onClick={() => setActiveProject(null)} aria-label="Close project details"><X size={20} /></button><p className="project-badge modal-badge">{t(`sections.badges.${badgeKey}`)}</p><p className="project-category">{copy.category}</p><h2 id="project-modal-title">{activeProject.title}</h2><div className="modal-grid"><div><h3>{t('sections.challenge')}</h3><p>{copy.challenge}</p></div><div><h3>{t('sections.solution')}</h3><p>{copy.solution}</p></div></div><div><h3>{t('sections.stack')}</h3><div className="tech-list">{activeProject.technologies.map((technology) => <span key={technology}>{technology}</span>)}</div></div><p className="verified-status"><strong>{t('sections.verifiedStatus')}:</strong> {copy.status}</p></article></div> })()}
+      {activeProject && (() => { const copy = getProjectCopy(activeProject); const badgeKey = activeProject.kind === 'Client Work' ? 'client' : activeProject.kind === 'Full-Stack Apps' ? 'fullStack' : activeProject.title === 'PixForge AlgoTrade' ? 'rAndD' : 'independent'; return <div className="modal-backdrop" role="presentation" onMouseDown={(event) => event.target === event.currentTarget && setActiveProject(null)}><article className="project-modal" role="dialog" aria-modal="true" aria-labelledby="project-modal-title"><button className="modal-close" onClick={() => setActiveProject(null)} aria-label="Close project details"><X size={20} /></button><p className="project-badge modal-badge">{t(`sections.badges.${badgeKey}`)}</p><p className="project-category">{copy.category}</p><h2 id="project-modal-title">{activeProject.title}</h2><div className="modal-grid"><div><h3>{t('sections.challenge')}</h3><p>{copy.challenge}</p></div><div><h3>{t('sections.solution')}</h3><p>{copy.solution}</p></div></div>{activeProject.technologies?.length > 0 && <div><h3>{t('sections.stack')}</h3><div className="tech-list">{activeProject.technologies.map((technology) => <span key={technology}>{technology}</span>)}</div></div>}<p className="verified-status"><strong>{t('sections.verifiedStatus')}:</strong> {copy.status}</p></article></div> })()}
 
       <footer><div className="container footer-grid"><div><button className="footer-brand" onClick={() => navigateTo('home')}><Brand light /></button><p>{t('footer.tagline')}</p></div><div><strong>{t('footer.explore')}</strong>{navItems.map(([key, id]) => <button key={id} onClick={() => navigateTo(id)}>{t(`nav.${key}`)}</button>)}</div><div><strong>{t('footer.services')}</strong>{t('sections.services').map((service) => <button key={service[0]} onClick={() => navigateTo('services')}>{service[0]}</button>)}</div><div><strong>{t('footer.agency')}</strong><span><MapPin size={14} /> {siteConfig.location}</span>{siteConfig.businessEmail && <a href={`mailto:${siteConfig.businessEmail}`}>{t('contact.quickEmail')}</a>}{whatsappUrl && <a href={whatsappUrl} target="_blank" rel="noreferrer">{t('contact.quickWhatsApp')}</a>}</div></div><div className="container footer-bottom"><p>© {new Date().getFullYear()} PixForge Technologies. {t('footer.rights')}</p><button className="icon-button" onClick={() => navigateTo('home')} aria-label="Back to top"><ArrowUp size={18} /></button></div></footer>
     </div>
