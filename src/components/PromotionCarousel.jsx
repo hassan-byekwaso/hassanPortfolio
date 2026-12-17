@@ -115,35 +115,35 @@ export default function PromotionCarousel({ campaigns, lang, onNavigate, whatsap
           }}
           onTouchEnd={handleTouchEnd}
         >
-          <article
-            className="promotion-slide"
-            key={activeCampaign.id}
-            role="group"
-            aria-roledescription={lang === 'fr' ? 'diapositive' : 'slide'}
-            aria-label={`${activeIndex + 1} ${lang === 'fr' ? 'sur' : 'of'} ${activeCampaigns.length}`}
-            aria-live="off"
-          >
-            <div className="promotion-visual">
-              <img src={activeCampaign.image} alt={localize(activeCampaign.imageAlt, lang)} />
-            </div>
-            <div className="promotion-copy">
-              <p className="promotion-badge"><Sparkles size={14} aria-hidden="true" /> {localize(activeCampaign.badge, lang)}</p>
-              <h2>{headline}</h2>
-              <p className="promotion-description">{localize(activeCampaign.description, lang)}</p>
-              {activeCampaign.ctaDestination === 'whatsapp' && whatsappHref ? (
-                <a className="button primary promotion-cta" href={whatsappHref} target="_blank" rel="noopener noreferrer">
-                  {ctaLabel} <ArrowRight size={17} aria-hidden="true" />
-                </a>
-              ) : (
-                <button className="button primary promotion-cta" type="button" onClick={handleCtaClick}>
-                  {ctaLabel} <ArrowRight size={17} aria-hidden="true" />
-                </button>
-              )}
-            </div>
-          </article>
+          <div className="promotion-banner" key={activeCampaign.id}>
+            <article
+              className="promotion-slide"
+              role="group"
+              aria-roledescription={lang === 'fr' ? 'diapositive' : 'slide'}
+              aria-label={`${activeIndex + 1} ${lang === 'fr' ? 'sur' : 'of'} ${activeCampaigns.length}`}
+              aria-live="off"
+            >
+              <div className="promotion-visual">
+                <img src={activeCampaign.image} alt={localize(activeCampaign.imageAlt, lang)} />
+              </div>
+              <div className="promotion-copy">
+                <p className="promotion-badge"><Sparkles size={14} aria-hidden="true" /> {localize(activeCampaign.badge, lang)}</p>
+                <h2>{headline}</h2>
+                <p className="promotion-description">{localize(activeCampaign.description, lang)}</p>
+                {activeCampaign.ctaDestination === 'whatsapp' && whatsappHref ? (
+                  <a className="button primary promotion-cta" href={whatsappHref} target="_blank" rel="noopener noreferrer">
+                    {ctaLabel} <ArrowRight size={17} aria-hidden="true" />
+                  </a>
+                ) : (
+                  <button className="button primary promotion-cta" type="button" onClick={handleCtaClick}>
+                    {ctaLabel} <ArrowRight size={17} aria-hidden="true" />
+                  </button>
+                )}
+              </div>
+            </article>
 
-          {activeCampaigns.length > 1 && (
-            <div className="promotion-controls">
+            {activeCampaigns.length > 1 && (
+              <div className="promotion-controls">
               <button
                 className="promotion-arrow"
                 type="button"
@@ -172,8 +172,9 @@ export default function PromotionCarousel({ campaigns, lang, onNavigate, whatsap
               >
                 <ChevronRight size={20} aria-hidden="true" />
               </button>
-            </div>
-          )}
+              </div>
+            )}
+          </div>
         </div>
       </div>
     </section>

@@ -5,10 +5,8 @@ import {
 } from 'lucide-react'
 import { siteConfig } from './config/siteConfig'
 import PromotionCarousel from './components/PromotionCarousel.jsx'
-import TestimonialsSection from './components/TestimonialsSection.jsx'
 import { processSteps, projects } from './data/portfolioData'
 import { promotions } from './data/promotions.js'
-import { testimonials } from './data/testimonials.js'
 import { submitContactMessage } from './services/contactService'
 import { useLanguage } from './context/useLanguage.js'
 
@@ -171,13 +169,21 @@ export default function AgencyApp() {
               <div className="hero-actions"><button className="button primary" onClick={() => navigateTo('contact')}>{t('hero.primary')} <ArrowRight size={18} /></button><button className="button hero-secondary" onClick={() => navigateTo('projects')}>{t('hero.secondary')}</button></div>
               <div className="hero-location"><span /> {t('hero.local')}</div>
             </div>
-            <div className="hero-visual reveal" aria-label="PixForge technology interface illustration">
-              <div className="visual-top"><span /><span /><span /><small>pixforge.dev / launch</small></div>
+            <div className="hero-visual reveal" aria-label={lang === 'fr' ? 'Illustration de l’interface PixForge Technologies' : 'PixForge technology interface illustration'}>
+              <div className="visual-top" aria-hidden="true"><span /><span /><span /><small>pixforge.dev / launch</small></div>
               <div className="visual-grid">
-                <div className="visual-code"><p>const solution = <b>{'{'}<br />&nbsp;&nbsp;strategy: 'growth',<br />&nbsp;&nbsp;design: 'modern',<br />&nbsp;&nbsp;delivery: 'complete'<br />{'}'}</b></p></div>
-                <div className="visual-status"><ShieldCheck size={24} /><strong>{t('hero.visualStatus')}</strong><span>{t('hero.visualDetail')}</span></div>
+                <pre className="visual-code" aria-label={lang === 'fr' ? 'Exemple de code de solution web' : 'Web solution code example'}><code>
+                  <span><b className="code-keyword">const</b> solution = {'{'}</span>
+                  <span>&nbsp;&nbsp;<i className="code-key">strategy</i>: <em className="code-string">'growth'</em>,</span>
+                  <span>&nbsp;&nbsp;<i className="code-key">design</i>: <em className="code-string">'modern'</em>,</span>
+                  <span>&nbsp;&nbsp;<i className="code-key">delivery</i>: <em className="code-string">'complete'</em></span>
+                  <span>{'}'}</span>
+                </code></pre>
               </div>
-              <div className="visual-orbit orbit-a" /><div className="visual-orbit orbit-b" />
+              <div className="visual-status">
+                <span className="visual-status-icon"><ShieldCheck size={19} aria-hidden="true" /></span>
+                <span className="visual-status-copy"><strong>{t('hero.visualStatus')}</strong><small>{t('hero.visualDetail')}</small></span>
+              </div>
             </div>
           </div>
           <div className="capability-strip"><div className="container">{t('hero.capabilities').map((capability) => <span key={capability}><Check size={16} /> {capability}</span>)}</div></div>
@@ -223,8 +229,6 @@ export default function AgencyApp() {
             <div className="reveal"><SectionHeading eyebrow={t('sections.aboutEyebrow')} title={t('sections.aboutTitle')} description={t('sections.aboutDescriptionLine')} /><p className="about-description">{t('sections.aboutDescription')}</p><div className="founder-facts">{t('sections.founderFacts').map((fact) => <p key={fact}><Check size={16} /> {fact}</p>)}</div><button className="button secondary" onClick={() => navigateTo('contact')}>{t('sections.workWith')} <ArrowRight size={17} /></button></div>
           </div>
         </section>
-
-        <TestimonialsSection testimonials={testimonials} lang={lang} />
 
         <section id="packages" className="section-pad">
           <div className="container">
