@@ -5,8 +5,10 @@ import {
 } from 'lucide-react'
 import { siteConfig } from './config/siteConfig'
 import PromotionCarousel from './components/PromotionCarousel.jsx'
+import TestimonialsSection from './components/TestimonialsSection.jsx'
 import { processSteps, projects } from './data/portfolioData'
 import { promotions } from './data/promotions.js'
+import { testimonials } from './data/testimonials.js'
 import { submitContactMessage } from './services/contactService'
 import { useLanguage } from './context/useLanguage.js'
 
@@ -221,6 +223,8 @@ export default function AgencyApp() {
             <div className="reveal"><SectionHeading eyebrow={t('sections.aboutEyebrow')} title={t('sections.aboutTitle')} description={t('sections.aboutDescriptionLine')} /><p className="about-description">{t('sections.aboutDescription')}</p><div className="founder-facts">{t('sections.founderFacts').map((fact) => <p key={fact}><Check size={16} /> {fact}</p>)}</div><button className="button secondary" onClick={() => navigateTo('contact')}>{t('sections.workWith')} <ArrowRight size={17} /></button></div>
           </div>
         </section>
+
+        <TestimonialsSection testimonials={testimonials} lang={lang} />
 
         <section id="packages" className="section-pad">
           <div className="container">
