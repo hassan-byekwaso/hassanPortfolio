@@ -22,7 +22,9 @@ h1, h2, h3, p { margin: 0; }
 h1, h2, h3 { color: var(--heading); font-family: "Plus Jakarta Sans", "Segoe UI", sans-serif; }
 .container { width: min(1120px, calc(100% - 40px)); margin-inline: auto; }
 .section-pad { padding: 92px 0; }
-.surface-section { background: var(--surface); }
+.surface-section { background: #f8fafc; }
+.section-divider { border-top: 1px solid #e2e8f0; }
+#services, #packages { background-color: #fff; }
 .site-shell { overflow: hidden; }
 .navbar { position: sticky; top: 0; z-index: 50; height: 82px; background: rgba(255,255,255,.96); border-bottom: 1px solid var(--border); backdrop-filter: blur(14px); }
 .nav-inner { height: 82px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
@@ -98,14 +100,14 @@ footer { padding: 52px 0 20px; background: #0b1429; color: #b8c4d8; }.footer-gri
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; }.reveal { opacity: 1; transform: none; transition: none; } }
 
 .projects-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: stretch; gap: 20px; }
-.project-card { min-width: 0; display: flex; flex-direction: column; transition: transform .24s ease, box-shadow .24s ease; }
-.project-card:hover { transform: translateY(-4px); box-shadow: 0 16px 34px rgba(16, 27, 53, .12); }
-.project-preview { height: auto; aspect-ratio: 16 / 9; overflow: hidden; padding: 0; background: #e8edf5; }
+.project-card { min-width: 0; display: flex; flex-direction: column; overflow: hidden; border: 1px solid #e2e8f0; border-radius: 13px; background: #fff; box-shadow: 0 2px 6px rgba(15, 27, 51, .045); transition: transform .24s ease, box-shadow .24s ease; }
+.project-card:hover { transform: translateY(-3px); box-shadow: 0 10px 24px rgba(15, 27, 51, .10); }
+.project-preview { height: auto; aspect-ratio: 16 / 9; overflow: hidden; padding: 0; border-bottom: 1px solid #e2e8f0; background: #e8edf5; }
 .project-preview-image { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .45s ease; }
 .project-card:hover .project-preview-image { transform: scale(1.035); }
 .project-preview-fallback { position: absolute; inset: 0; display: grid; place-items: center; padding: 24px; text-align: center; }
 .project-preview-fallback span { color: var(--navy); font-size: 19px; font-weight: 850; }
-.project-body { flex: 1; display: flex; flex-direction: column; padding: 20px; }
+.project-body { flex: 1; display: flex; flex-direction: column; padding: 18px; }
 .project-category { min-height: 24px; line-height: 1.4; }
 .project-body h3 { min-height: 50px; font-size: 19px; line-height: 1.35; overflow-wrap: anywhere; }
 .project-description { display: -webkit-box; min-height: 4.8em; margin-top: 8px; overflow: hidden; color: var(--text); font-size: 13px; line-height: 1.6; -webkit-box-orient: vertical; -webkit-line-clamp: 3; }
@@ -217,6 +219,7 @@ footer { padding: 52px 0 20px; background: #0b1429; color: #b8c4d8; }.footer-gri
 .section-pad { padding-block: 68px; }
 .services-grid { gap: 16px; margin-top: 32px; }
 .service-card { min-height: 230px; padding: 18px; }
+.service-card { border-color: #e2e8f0; border-radius: 12px; box-shadow: 0 2px 6px rgba(15, 27, 51, .045); }
 .service-card h3 { margin-top: 14px; }
 .service-card > p { min-height: 0; }
 .service-card > p { min-height: 0; }
@@ -225,13 +228,15 @@ footer { padding: 52px 0 20px; background: #0b1429; color: #b8c4d8; }.footer-gri
 .project-body { padding: 16px; }
 .packages-grid { gap: 14px; margin-top: 32px; }
 .package-card { padding: 18px; }
+.package-card { border-color: #e2e8f0; border-radius: 12px; background: #fff; box-shadow: 0 2px 6px rgba(15, 27, 51, .045); }
 .package-card ul { gap: 9px; margin-block: 16px 18px; }
 .pricing-details { gap: 28px; margin-top: 32px; padding-block: 24px; }
 .pricing-cta { gap: 22px; margin-top: 24px; padding: 24px; }
 .about-grid { gap: 56px; }
 .founder-panel { min-height: 340px; }
 .contact-grid { gap: 56px; }
-.contact-form { gap: 12px; }
+.contact-form { gap: 12px; border: 1px solid #e2e8f0; border-radius: 13px; background: #fff; box-shadow: 0 2px 8px rgba(15, 27, 51, .045); padding: 24px; }
+@media (max-width: 760px) { .contact-form { padding: 18px; } }
 .testimonial-card { display: flex; flex-direction: column; min-width: 0; border: 1px solid var(--border); border-radius: 8px; background: var(--card); padding: 20px; }
 .testimonial-quote-mark { flex: 0 0 auto; color: var(--blue); }
 .testimonial-card blockquote { margin-top: 10px; color: var(--heading); font-size: 15px; line-height: 1.65; overflow-wrap: anywhere; }

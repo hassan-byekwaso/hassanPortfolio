@@ -191,7 +191,7 @@ export default function AgencyApp() {
 
         <PromotionCarousel campaigns={promotions} lang={lang} onNavigate={navigateTo} whatsappHref={whatsappUrl} />
 
-        <section id="services" className="section-pad">
+        <section id="services" className="section-pad section-divider">
           <div className="container">
             <SectionHeading align="center" eyebrow={t('sections.coreEyebrow')} title={t('sections.coreTitle')} description={t('sections.coreDescription')} />
             <div className="services-grid reveal">
@@ -208,7 +208,7 @@ export default function AgencyApp() {
           </div>
         </section>
 
-        <section id="projects" className="section-pad surface-section">
+        <section id="projects" className="section-pad surface-section section-divider">
           <div className="container">
             <div className="section-toolbar reveal"><SectionHeading eyebrow={t('sections.workEyebrow')} title={t('sections.workTitle')} description={t('sections.workDescription')} /><div className="filters" aria-label="Filter projects">{t('sections.filters').map(([filterKey, filter]) => <button className={projectFilter === filterKey ? 'active' : ''} key={filterKey} onClick={() => setProjectFilter(filterKey)} aria-pressed={projectFilter === filterKey}>{filter}</button>)}</div></div>
             <div className="projects-grid reveal">{visibleProjects.length ? visibleProjects.map((project) => {
@@ -230,7 +230,7 @@ export default function AgencyApp() {
           </div>
         </section>
 
-        <section id="packages" className="section-pad">
+        <section id="packages" className="section-pad section-divider">
           <div className="container">
             <SectionHeading align="center" eyebrow={t('sections.packagesEyebrow')} title={t('sections.packagesTitle')} description={t('sections.packagesDescription')} />
             <div className="packages-grid reveal">{t('sections.packages').map((item, index) => {
@@ -264,7 +264,7 @@ export default function AgencyApp() {
           </div>
         </section>
 
-        <section id="contact" className="section-pad surface-section">
+        <section id="contact" className="section-pad surface-section section-divider">
           <div className="container contact-grid">
             <aside className="direct-info reveal"><SectionHeading eyebrow={t('contact.eyebrow')} title={t('contact.title')} description={t('contact.introDescription')} /><div className="agency-info"><p><MapPin size={18} /><span><small>{t('contact.location')}</small><strong>{siteConfig.location}</strong></span></p><p><MessageCircle size={18} /><span><small>{t('contact.hours')}</small><strong>{siteConfig.businessHours}</strong></span></p>{siteConfig.businessEmail ? <a href={`mailto:${siteConfig.businessEmail}`}><Mail size={18} /><span><small>{t('contact.email')}</small><strong>{siteConfig.businessEmail}</strong></span></a> : <p><Mail size={18} /><span><small>{t('contact.email')}</small><strong>{t('contact.emailPending')}</strong></span></p>}{whatsappUrl ? <a href={whatsappUrl} target="_blank" rel="noreferrer"><MessageCircle size={18} /><span><small>{t('contact.whatsapp')}</small><strong>{siteConfig.whatsappNumber}</strong></span></a> : <p><Phone size={18} /><span><small>{t('contact.whatsapp')}</small><strong>{t('contact.whatsappPending')}</strong></span></p>}{siteConfig.phoneNumber ? <a href={`tel:${siteConfig.phoneInternationalNumber}`}><Phone size={18} /><span><small>{t('contact.phoneLabel')}</small><strong>{siteConfig.phoneNumber}</strong></span></a> : null}</div>{socialEntries.length > 0 && <div className="social-links">{socialEntries.map(([name, url]) => <a key={name} href={url} target="_blank" rel="noreferrer">{name}</a>)}</div>}</aside>
             <form className="contact-form reveal" onSubmit={submitForm} noValidate>
