@@ -1,16 +1,18 @@
 import { useEffect, useRef, useState } from 'react'
 import {
-  ArrowRight, ArrowUp, Check, ChevronRight, Code2, ExternalLink, Globe2,
-  LayoutTemplate, Mail, MapPin, Menu, MessageCircle, Phone, Send, ShieldCheck, X,
+  ArrowRight, ArrowUp, Briefcase, Building2, Check, ChevronRight, Code2, ExternalLink, FileText, Globe2,
+  LayoutTemplate, Mail, MapPin, Menu, MessageCircle, Phone, Send, ShieldCheck, ShoppingCart, X,
 } from 'lucide-react'
 import { siteConfig } from './config/siteConfig'
+import PromotionCarousel from './components/PromotionCarousel.jsx'
 import { processSteps, projects } from './data/portfolioData'
+import { promotions } from './data/promotions.js'
 import { submitContactMessage } from './services/contactService'
 import { useLanguage } from './context/useLanguage.js'
 
 const navItems = [
   ['home', 'home'], ['services', 'services'], ['work', 'projects'],
-  ['packages', 'packages'], ['about', 'about'], ['contact', 'contact'],
+  ['about', 'about'], ['packages', 'packages'], ['contact', 'contact'],
 ]
 
 function Brand({ compact = false, light = false }) {
@@ -179,6 +181,8 @@ export default function AgencyApp() {
           <div className="capability-strip"><div className="container">{t('hero.capabilities').map((capability) => <span key={capability}><Check size={16} /> {capability}</span>)}</div></div>
         </section>
 
+        <PromotionCarousel campaigns={promotions} lang={lang} onNavigate={navigateTo} whatsappHref={whatsappUrl} />
+
         <section id="services" className="section-pad">
           <div className="container">
             <SectionHeading align="center" eyebrow={t('sections.coreEyebrow')} title={t('sections.coreTitle')} description={t('sections.coreDescription')} />
@@ -211,18 +215,44 @@ export default function AgencyApp() {
           </div>
         </section>
 
-        <section id="packages" className="section-pad">
-          <div className="container">
-            <SectionHeading align="center" eyebrow={t('sections.packagesEyebrow')} title={t('sections.packagesTitle')} description={t('sections.packagesDescription')} />
-            <div className="packages-grid reveal">{t('sections.packages').map((item) => <article className="package-card" key={item[0]}><p className="package-audience">{item[1]}</p><h3>{item[0]}</h3><ul>{item[2].map((scope) => <li key={scope}><Check size={15} /> {scope}</li>)}</ul><button className="button package-button" onClick={() => selectPackage(item[0])}>{t('sections.requestQuote')} <ArrowRight size={16} /></button></article>)}</div>
-            <div className="engagement-options reveal"><strong>{t('sections.engagement')}</strong>{t('sections.engagementItems').map((item) => <span key={item}>{item}</span>)}</div>
-          </div>
-        </section>
-
         <section id="about" className="section-pad about-section">
           <div className="container about-grid">
             <div className="founder-panel reveal"><div className="founder-portrait-frame">{portraitFailed ? <div className="founder-monogram" role="img" aria-label="Hassan Byekwaso monogram"><span>HB</span></div> : <img className="founder-portrait" src={siteConfig.founderPortrait} alt={lang === 'fr' ? 'Hassan Byekwaso — Fondateur et Développeur Full-Stack Principal chez PixForge Technologies' : 'Hassan Byekwaso — Founder & Lead Full-Stack Developer at PixForge Technologies'} loading="lazy" onError={() => setPortraitFailed(true)} />}<span className="founder-accent-badge" aria-hidden="true">HB</span></div><div className="founder-copy"><p>{t('sections.founderEyebrow')}</p><h3>Hassan Byekwaso</h3><strong>{t('sections.founderRole')}</strong></div></div>
             <div className="reveal"><SectionHeading eyebrow={t('sections.aboutEyebrow')} title={t('sections.aboutTitle')} description={t('sections.aboutDescriptionLine')} /><p className="about-description">{t('sections.aboutDescription')}</p><div className="founder-facts">{t('sections.founderFacts').map((fact) => <p key={fact}><Check size={16} /> {fact}</p>)}</div><button className="button secondary" onClick={() => navigateTo('contact')}>{t('sections.workWith')} <ArrowRight size={17} /></button></div>
+          </div>
+        </section>
+
+        <section id="packages" className="section-pad">
+          <div className="container">
+            <SectionHeading align="center" eyebrow={t('sections.packagesEyebrow')} title={t('sections.packagesTitle')} description={t('sections.packagesDescription')} />
+            <div className="packages-grid reveal">{t('sections.packages').map((item, index) => {
+              const PackageIcon = [FileText, Briefcase, Building2, ShoppingCart, Code2][index]
+              return <article className={`package-card ${index === 2 ? 'package-card-featured' : ''}`} key={item.title}>
+                <div className="package-icon" aria-hidden="true"><PackageIcon size={21} /></div>
+                {index === 2 && <span className="package-popular">{t('sections.popularChoice')}</span>}
+                <p className="package-audience">{item.audience}</p>
+                <h3>{item.title}</h3>
+                <p className="package-price">{item.price}</p>
+                <ul>{item.features.map((feature) => <li key={feature}><Check size={15} aria-hidden="true" /> <span>{feature}</span></li>)}</ul>
+                {item.note && <p className="package-note"><ShieldCheck size={15} aria-hidden="true" /> {item.note}</p>}
+                <button className="button package-button" onClick={() => selectPackage(item.title)}>{t('sections.requestQuote')} <ArrowRight size={16} aria-hidden="true" /></button>
+              </article>
+            })}</div>
+            <section className="pricing-details" aria-labelledby="pricing-details-title">
+              <div className="additional-services">
+                <h3 id="pricing-details-title">{t('sections.additionalServicesTitle')}</h3>
+                <ul>{t('sections.additionalServices').map((service) => <li key={service.title}><span>{service.title}</span><strong>{service.price}</strong>{service.note && <small>{service.note}</small>}</li>)}</ul>
+              </div>
+              <div className="pricing-conditions">
+                <h3>{t('sections.pricingConditionsTitle')}</h3>
+                <ul>{t('sections.pricingConditions').map((condition) => <li key={condition}><Check size={15} aria-hidden="true" /> <span>{condition}</span></li>)}</ul>
+              </div>
+            </section>
+            <div className="engagement-options reveal"><strong>{t('sections.engagement')}</strong>{t('sections.engagementItems').map((item) => <span key={item}>{item}</span>)}</div>
+            <div className="pricing-cta reveal">
+              <div><p className="pricing-cta-eyebrow">{t('sections.pricingCtaEyebrow')}</p><h3>{t('sections.pricingCtaTitle')}</h3><p>{t('sections.pricingCtaDescription')}</p></div>
+              <div className="pricing-cta-actions"><button className="button primary" onClick={() => navigateTo('contact')}>{t('sections.requestQuote')} <ArrowRight size={17} aria-hidden="true" /></button>{whatsappUrl && <a className="button pricing-whatsapp" href={whatsappUrl} target="_blank" rel="noopener noreferrer"><MessageCircle size={17} aria-hidden="true" /> {t('sections.whatsappCta')}</a>}</div>
+            </div>
           </div>
         </section>
 
@@ -232,7 +262,7 @@ export default function AgencyApp() {
             <form className="contact-form reveal" onSubmit={submitForm} noValidate>
               <div className="form-row"><label>{t('contact.name')} *<input value={form.name} onChange={(event) => setForm({ ...form, name: event.target.value })} placeholder={t('contact.placeholders.name')} required /></label><label>{t('contact.organization')}<input value={form.organization} onChange={(event) => setForm({ ...form, organization: event.target.value })} placeholder={t('contact.placeholders.organization')} /></label></div>
               <div className="form-row"><label>{t('contact.emailAddress')} *<input type="email" value={form.email} onChange={(event) => setForm({ ...form, email: event.target.value })} placeholder={t('contact.placeholders.email')} required /></label><label>{t('contact.phoneField')} *<input value={form.phone} onChange={(event) => setForm({ ...form, phone: event.target.value })} placeholder={t('contact.placeholders.phone')} required /></label></div>
-              <div className="form-row"><label>{t('contact.service')}<select value={form.service} onChange={(event) => setForm({ ...form, service: event.target.value })}><option value="">{t('contact.selectService')}</option>{t('contact.options').map((option) => <option key={option}>{option}</option>)}{t('sections.packages').map((item) => <option key={item[0]}>{item[0]}</option>)}</select></label><label>{t('contact.budget')}<select value={form.budget} onChange={(event) => setForm({ ...form, budget: event.target.value })}><option value="">{t('contact.flexible')}</option><option>{t('contact.starter')}</option><option>{t('contact.standard')}</option><option>{t('contact.enterprise')}</option></select></label></div>
+              <div className="form-row"><label>{t('contact.service')}<select value={form.service} onChange={(event) => setForm({ ...form, service: event.target.value })}><option value="">{t('contact.selectService')}</option>{t('contact.options').map((option) => <option key={option}>{option}</option>)}{t('sections.packages').map((item) => <option key={item.title}>{item.title}</option>)}</select></label><label>{t('contact.budget')}<select value={form.budget} onChange={(event) => setForm({ ...form, budget: event.target.value })}><option value="">{t('contact.flexible')}</option><option>{t('contact.starter')}</option><option>{t('contact.standard')}</option><option>{t('contact.enterprise')}</option></select></label></div>
               <label>{t('contact.contactMethod')}<select value={form.contactMethod} onChange={(event) => setForm({ ...form, contactMethod: event.target.value })}>{t('contact.methods').map((method, index) => <option key={['email', 'whatsapp', 'phone'][index]} value={['email', 'whatsapp', 'phone'][index]}>{method}</option>)}</select></label>
               <label>{t('contact.projectDescription')} *<textarea value={form.message} onChange={(event) => setForm({ ...form, message: event.target.value })} placeholder={t('contact.placeholders.description')} rows="6" required /></label>
               {formStatus.state !== 'idle' && <div className={`form-status ${formStatus.state}`} role="status">{formStatus.message}</div>}<button className="button primary submit-button" type="submit" disabled={formStatus.state === 'loading'}>{formStatus.state === 'loading' ? t('contact.sending') : t('contact.submit')} <Send size={17} /></button>
